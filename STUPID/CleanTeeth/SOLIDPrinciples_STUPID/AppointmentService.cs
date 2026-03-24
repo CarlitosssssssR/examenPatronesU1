@@ -3,12 +3,12 @@ using CleanTeeth.Domain.ValueObjects;
 using System;
 using System.Collections.Generic;
 using System.Text;
-
+using SOLIDPrinciples_STUPID.Application.Interfaces;
 namespace SOLIDPrinciples_STUPID;
 
 public class AppointmentService
 {
-    private List<Appointment> _appointments = new List<Appointment>();
+    private readonly IAppointmentRepository _appointmentRepository;
 
     public void Schedule(Appointment appointment, Email patientEmail)
     {
